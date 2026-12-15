@@ -46,3 +46,19 @@ An end-to-end Machine Learning project that analyzes housing data, compares regr
    ├── requirements.txt
    └── templates/
        └── index.html
+
+
+
+2. Create app.py
+Loads house_price_xgb_model.pkl, accepts form inputs via POST on /, converts inputs into a pandas.DataFrame, predicts log-price, and converts back with np.expm1().
+3. Configure Dependencies (requirements.txt)bash
+pip freeze > requirements.txt
+echo "gunicorn==21.2.0" >> requirements.txt
+Use code with caution.
+4. Push to GitHub & Deploy on Render
+	• Push your repository to GitHub.
+	• On Render, select New + → Web Service and connect your repo.
+	• Set Build Command: pip install -r requirements.txt
+	• Set Start Command: gunicorn app:app
+	• Choose the Free instance and click Deploy Web Service.
+
